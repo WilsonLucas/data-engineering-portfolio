@@ -11,7 +11,7 @@
 
 Projeto de modernização de arquitetura de acesso a dados em uma organização corporativa de grande porte, com múltiplas áreas consumidoras de dados (analytics, BI, relatórios regulatórios) e histórico de décadas de regras de negócio consolidadas em fontes heterogêneas.
 
-A organização tinha duas frentes de trabalho simultâneas: (1) consolidação de fontes legadas dispersas em uma camada de virtualização (Oracle → TDV), e (2) modernização da camada semântica corporativa, migrando do TDV para SAP Datasphere como nova plataforma de governança e acesso a dados.
+A organização tinha duas frentes de trabalho simultâneas: (1) consolidação de fontes legadas dispersas em uma camada de virtualização (Oracle para TDV), e (2) modernização da camada semântica corporativa, migrando do TDV para SAP Datasphere como nova plataforma de governança e acesso a dados.
 
 O desafio não era apenas técnico — era de continuidade de contrato. Dezenas de áreas consumidoras dependiam de entidades e métricas que tinham sido construídas e refinadas ao longo de anos. Qualquer ruptura nesse contrato, mesmo técnica, traduzia-se em retrabalho para squads de analytics e BI que usavam esses dados como insumo de suas entregas.
 
@@ -75,7 +75,7 @@ SAP HANA                                                             │
                     └──────────────────────────────────────┘
 ```
 
-**TDV como camada intermediária:** a decisão de manter o TDV como estágio intermediário antes do SAP Datasphere não foi arquitetural apenas — foi pragmática. O TDV já estava em produção e as views construídas nele representavam contratos implícitos de dados que os consumidores conheciam. Migrar direto de Oracle para SAP Datasphere teria exigido reescrever toda a semântica de uma vez. A abordagem em dois estágios permitiu validar a consolidação Oracle → TDV antes de avançar para TDV → Datasphere.
+**TDV como camada intermediária:** a decisão de manter o TDV como estágio intermediário antes do SAP Datasphere não foi arquitetural apenas — foi pragmática. O TDV já estava em produção e as views construídas nele representavam contratos implícitos de dados que os consumidores conheciam. Migrar direto de Oracle para SAP Datasphere teria exigido reescrever toda a semântica de uma vez. A abordagem em dois estágios permitiu validar a consolidação Oracle para TDV antes de avançar para TDV para Datasphere.
 
 ---
 
@@ -119,7 +119,7 @@ SAP HANA                                                             │
 
 ### 5. Knime para automação de fluxos de integração
 
-**Contexto:** alguns fluxos de integração de dados não se encaixavam na arquitetura principal (TDV → Datasphere) por terem requisitos específicos de transformação ou por serem feeds pontuais de sistemas externos.
+**Contexto:** alguns fluxos de integração de dados não se encaixavam na arquitetura principal (TDV para Datasphere) por terem requisitos específicos de transformação ou por serem feeds pontuais de sistemas externos.
 
 **Solução:** Knime como ferramenta de automação visual para esses fluxos — conectando Oracle, ADLS e SAP HANA com lógica de transformação encapsulada em workflows auditáveis.
 

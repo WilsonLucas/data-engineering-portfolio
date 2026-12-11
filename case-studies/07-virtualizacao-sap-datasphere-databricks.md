@@ -3,7 +3,7 @@
 **Setor:** Corporativo de grande porte — energia (óleo e gás)
 **Empregador:** Dataside (consultoria)
 **Papel:** Engenheiro de Dados — ownership end-to-end da demanda
-**Período:** Maio a setembro de 2026, em produção desde setembro
+**Período:** Maio a dezembro de 2026, em produção desde setembro
 
 ---
 
@@ -51,12 +51,12 @@ SAP Datasphere PRD
   espaço de ingestão -> espaço de curadoria -> espaço do time de refino
       │  JDBC (connection por ambiente), sem cópia de dados
       ▼
-<catalogo_ambiente>.biin.vw_ordem_manutencao            view federada, sem filtro
-<catalogo_ambiente>.biin.tb_segmento_unidade_centro     Delta, full overwrite a partir de planilha
+<catalogo_ambiente>.manutencao.vw_ordem_manutencao            view federada, sem filtro
+<catalogo_ambiente>.manutencao.tb_segmento_unidade_centro     Delta, full overwrite a partir de planilha
       ▲
       │  SharePoint -> ingestor oficial da plataforma -> Volume bruto
       ▼
-<catalogo_ambiente>.biin_consumo.vw_ordem_manutencao_ref   semi-join, SEGMENTO = 'REFINO'
+<catalogo_ambiente>.manutencao_consumo.vw_ordem_manutencao_ref   semi-join, SEGMENTO = 'REFINO'
 ```
 
 Um único job com três tasks encadeadas (tabela de referência, view federada, view de consumo) roda em Serverless e notifica falhas. Tempo de execução em regime: 1 a 2 minutos, até 7 minutos após inatividade do ambiente.
@@ -107,6 +107,22 @@ Insistir no DDL real em vez de screenshots capturou 4 erros de transcrição ant
 
 ---
 
+## Fase 2: Materialização Incremental de Quatro Conjuntos de Manutenção (setembro a dezembro de 2026)
+
+A view federada resolveu a primeira entrega. Com o consumo crescendo, a materialização que havia sido adiada voltou como fase própria, agora com escopo definido pelo negócio: ordens de manutenção, notas de manutenção, locais de instalação e operações de manutenção, sempre com o recorte do segmento de refino aplicado só na camada de consumo.
+
+**Um padrão, quatro conjuntos.** Cada conjunto ganhou o mesmo trio de objetos: uma tabela de dados brutos com carga inicial completa em fatias e depois incremental pelas datas de criação e modificação, com MERGE; uma tabela de status por snapshot com MERGE que só grava o que mudou; e uma view de consumo em SQL com o recorte de refino. Repetir o padrão reduziu cada conjunto novo a mapeamento de campos e validação, sem arquitetura nova.
+
+**Validação contra a origem antes de promover.** Cada conjunto foi validado em desenvolvimento contra a contagem da origem (ordens 81.030 de 81.030, notas 7.724 de 7.724, locais 1.323.262 de 1.323.262) antes de seguir pela esteira para homologação e produção. Em produção, a conta fecha pelo próprio MERGE: carga inicial mais inseridas na execução agendada é igual ao lido da origem, com zero removidas.
+
+**Carga de 81 milhões de linhas em uma janela.** O maior conjunto, operações de manutenção, foi dimensionado antes da carga pela pré-visualização de dados da origem. A decisão foi carga única com timeout de 6 horas na task e só então incremental diário. A carga completa levou 2 horas; a partir do dia seguinte, o incremental leva cerca de 12 minutos.
+
+**Job diário com contrato de operação.** O job único passou de 3 para 12 tasks, com timeout por task, nova tentativa só em caso de timeout e notificação de falha para dois responsáveis em todas as tasks. Mudanças no job passaram a ser aplicadas por uma célula versionada que reescreve a definição inteira, em vez de cliques na interface.
+
+**O deploy leva o estado do agendamento.** Uma promoção chegou a produção com o agendamento pausado, porque a esteira copia a definição do job de desenvolvimento, que estava pausado. A causa virou ritual escrito de promoção: confirmar o estado do agendamento em desenvolvimento antes de disparar a esteira e conferir em produção depois.
+
+---
+
 ## Resultados Quantificados
 
 | Métrica | Valor |
@@ -120,6 +136,11 @@ Insistir no DDL real em vez de screenshots capturou 4 erros de transcrição ant
 | Conexões JDBC existentes no metastore | Cerca de 130, nenhuma do time, confirmando primeira virtualização SAP da área |
 | Chamados de credencial conduzidos | 1, aberto e resolvido em 24 horas |
 | View curada no Datasphere | 34 colunas no padrão do Data Product, 4 erros de transcrição evitados |
+| Conjuntos materializados em produção (Fase 2) | 4: ordens, notas, locais de instalação e operações de manutenção |
+| Maior carga inicial | 81,7 milhões de operações e 81,5 milhões de status em 2 horas |
+| Incremental diário em produção, agendado às 06:00 | Cerca de 16 minutos para ordens e notas; cerca de 12 minutos para operações |
+| View de consumo de operações (recorte de refino) | 19,4 milhões de linhas |
+| Tasks no job diário | 12, com timeout, nova tentativa e notificação por task |
 
 ---
 

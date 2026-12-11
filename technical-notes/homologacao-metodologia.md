@@ -34,9 +34,9 @@ BLOCO 1 — Universo
 │ FULL OUTER JOIN entre PKs do novo sistema e PKs do legado │
 │                                                           │
 │ Resultado:                                                │
-│   pk_comuns          → ambos os sistemas têm esta PK     │
-│   pk_apenas_novo     → novo sistema tem, legado não tem   │
-│   pk_apenas_legado   → legado tem, novo sistema não tem   │
+│   pk_comuns          -> ambos os sistemas têm esta PK     │
+│   pk_apenas_novo     -> novo sistema tem, legado não tem   │
+│   pk_apenas_legado   -> legado tem, novo sistema não tem   │
 └───────────────────────────────────────────────────────────┘
             │
             ▼ (usar apenas pk_comuns para os próximos blocos)
@@ -45,9 +45,9 @@ BLOCO 2 — Diff por Coluna
 ┌───────────────────────────────────────────────────────────┐
 │ Para cada coluna, contar divergências classificadas:      │
 │                                                           │
-│   null_vs_valor   → novo=NULL, legado=valor               │
-│   valor_vs_null   → novo=valor, legado=NULL               │
-│   valor_vs_valor  → ambos têm valor, mas diferem         │
+│   null_vs_valor   -> novo=NULL, legado=valor               │
+│   valor_vs_null   -> novo=valor, legado=NULL               │
+│   valor_vs_valor  -> ambos têm valor, mas diferem         │
 │                                                           │
 │ Resultado por coluna:                                     │
 │   status = PASS (0 divergências) ou FAIL (n divergências) │
@@ -194,9 +194,9 @@ for col in colunas_fail:
 +------------+-------------+-----------+
 |valor_novo  |valor_legado |ocorrencias|
 +------------+-------------+-----------+
-|3550308     |3550308      |1200       | ← mesmo valor, mas tipo diferente?
-|NULL        |3550308      |340        | ← novo sistema não está populando
-|3550308     |35503080     |89         | ← legado tem zero extra no final
+|3550308     |3550308      |1200       | <- mesmo valor, mas tipo diferente?
+|NULL        |3550308      |340        | <- novo sistema não está populando
+|3550308     |35503080     |89         | <- legado tem zero extra no final
 +------------+-------------+-----------+
 
 Causa raiz identificada:

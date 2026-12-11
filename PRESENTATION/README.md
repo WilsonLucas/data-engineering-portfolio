@@ -4,7 +4,7 @@
 
 - [`portfolio-slides.html`](portfolio-slides.html) — Deck de 25 slides (single-file HTML).
   Abre direto no navegador. Navegação:
-  - Setas do teclado (← / →)
+  - Teclas de seta esquerda e direita
   - Dots laterais
   - Scroll / touch
 - [`SLIDE_MAP.md`](SLIDE_MAP.md) — planejamento estrutural do deck.
@@ -42,7 +42,7 @@ chrome --headless=new --disable-gpu \
 ### Via navegador manual
 
 1. Abra `portfolio-slides.html` no Chrome
-2. `Ctrl+P` → Destino: "Salvar como PDF"
+2. `Ctrl+P`, em Destino: "Salvar como PDF"
 3. Layout: Paisagem
 4. Margens: Nenhuma
 5. Desmarcar "Cabeçalhos e rodapés"
@@ -52,7 +52,7 @@ chrome --headless=new --disable-gpu \
 Para compartilhar o deck como link público, você pode:
 
 1. **GitHub Pages** (recomendado — integra com o repo do portfolio):
-   - Settings → Pages → Source: `main` branch / `/PRESENTATION` folder
+   - Settings, Pages, Source: `main` branch / `/PRESENTATION` folder
    - URL: `https://wilsonlucas.github.io/data-engineering-portfolio/PRESENTATION/portfolio-slides.html`
 
 2. **Vercel / Netlify** — deploy drag-and-drop do arquivo HTML.

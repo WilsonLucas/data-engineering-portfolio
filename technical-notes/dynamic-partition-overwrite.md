@@ -21,8 +21,8 @@ Quando a source contém linhas como:
 ```
 id_func | competencia | tipo_vinculo | vl_salario
 001     | 2025-01     | EFETIVO      | 5000.00
-001     | 2025-01     | EFETIVO      | 5000.00   ← igual à anterior
-001     | 2025-01     | EFETIVO      | 5000.00   ← igual (21 ocorrências)
+001     | 2025-01     | EFETIVO      | 5000.00   <- igual à anterior
+001     | 2025-01     | EFETIVO      | 5000.00   <- igual (21 ocorrências)
 ```
 
 E você tenta executar um MERGE com `ON (id_func, competencia, tipo_vinculo, vl_salario)`, o Delta Lake levanta:
@@ -80,10 +80,10 @@ O comportamento do `dynamic`:
 
 ```
 Modo static (padrão):
-  overwrite + static → apaga TODAS as partições da tabela e reescreve
+  overwrite + static -> apaga TODAS as partições da tabela e reescreve
 
 Modo dynamic:
-  overwrite + dynamic → apaga APENAS as partições presentes no DataFrame
+  overwrite + dynamic -> apaga APENAS as partições presentes no DataFrame
 ```
 
 **Atenção:** o modo `static` com `overwrite` apaga toda a tabela — em tabelas particionadas por competência com anos de histórico, isso seria catastrófico.

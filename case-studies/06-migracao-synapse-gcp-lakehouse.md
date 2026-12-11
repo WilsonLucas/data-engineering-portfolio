@@ -3,7 +3,7 @@
 **Setor:** Setor público — agência de apoio a micro e pequenas empresas
 **Empregador:** Consultoria de dados
 **Papel:** Engenheiro de Dados — coautoria da plataforma, ownership das camadas Prata/Ouro, homologação e documentação
-**Período:** Março a setembro de 2026 — em produção
+**Período:** Março a dezembro de 2026, em produção
 
 ---
 
@@ -37,7 +37,7 @@ Este case é a continuação natural do [Case 03](03-homologacao-byte-a-byte.md)
 | Orquestração | Cloud Composer (Airflow) com DAGs config-driven geradas por factory e Datasets data-aware |
 | Processamento | Dataproc Serverless (batches PySpark) |
 | Formato Bronze e Prata | Apache Iceberg (catálogo Hadoop) sobre Cloud Storage |
-| Camada Ouro | Tabelas nativas BigQuery, particionadas e clusterizadas, MERGE dentro do BigQuery |
+| Camada Ouro | Tabelas nativas BigQuery, todas clusterizadas e particionadas onde o volume justifica, MERGE dentro do BigQuery |
 | Observabilidade | Dataset `quality` (runs, checks, watermarks, DQ checks) e monitor de frescor diário |
 | Origem | SQL Server on-premise via JDBC, com CDC nativo do SQL Server |
 | Segredos | Secret Manager |
@@ -57,7 +57,7 @@ Landing (Parquet, grão dt_carga)
         │
         ▼
 Bronze (Iceberg)      1 tabela = 1 tabela de origem, MERGE técnico por CDC
-        │             542 tabelas publicadas como EXTERNAL no BigQuery
+        │             298 tabelas publicadas como EXTERNAL no BigQuery (produção)
         ▼
 Prata (Iceberg)       1 registro daquela ORIGEM, limpo
         │             proibido UNION / FULL OUTER / anti-join entre sistemas
@@ -121,10 +121,9 @@ A homologação dimensão a dimensão revelou defeitos que a plataforma antiga p
 
 | Métrica | Valor |
 |---------|-------|
-| Tabelas Bronze em Iceberg publicadas no BigQuery | 542 |
+| Tabelas em produção, conferidas em dezembro de 2026 | 602: 298 Bronze e 212 Prata em Iceberg (externas no BigQuery), 92 Ouro nativas |
 | Tabelas com CDC habilitado | 221 (133 + 88) sobre 233 capture instances |
-| SQLs de camada Prata | Cerca de 120 |
-| Objetos de camada Ouro | 52 (2 datamarts) |
+| Datamarts migrados | 4 (pagamento, portfólio, cadastro e atendimento), com Prata e Ouro idênticas em desenvolvimento e produção |
 | Dimensões equivalentes ao Synapse na baseline (tolerância 0,5%) | 24, com datamart piloto fechando inteiro |
 | Auditoria de integridade do segundo datamart | 89/89 tabelas com PK única e sem nulos, 0 órfãos em 60 relações FK |
 | Carga paralela de 30 tabelas (68,8 milhões de linhas) | 88 minutos com 6 conexões, 30/30 sem falha, 1,6 vezes mais rápida que a sequencial |
@@ -132,7 +131,9 @@ A homologação dimensão a dimensão revelou defeitos que a plataforma antiga p
 | Monitoria de migração | 120/120 execuções OK, 76/76 dimensões dentro da tolerância na janela de 5 dias |
 | Testes automatizados | pytest sobre merge, factory e motor Gold |
 
-**Status em setembro de 2026:** plataforma em produção em projeto GCP dedicado, com bucket, Composer e credenciais próprios por ambiente e promoção direta de desenvolvimento para produção pela esteira de CI/CD. O ciclo diário roda às 01:00 BRT com monitor de frescor às 06:00 BRT.
+**Status em dezembro de 2026:** plataforma em produção em projeto GCP dedicado, com bucket, Composer e credenciais próprios por ambiente e promoção direta de desenvolvimento para produção pela esteira de CI/CD. Os quatro datamarts rodam no ciclo diário noturno, com monitor de frescor às 06:00 BRT. O documento de arquitetura entregue ao time foi conferido afirmação por afirmação contra produção, e nove divergências entre texto e ambiente foram corrigidas antes da publicação.
+
+**Fase de quatro datamarts (outubro a dezembro de 2026).** Depois dos dois primeiros datamarts, o mesmo contrato de camadas foi aplicado ao cadastro e ao atendimento, o maior deles, cujo fato lê 50 tabelas Prata e marca o casamento entre os dois sistemas de origem só na Ouro. A chave surrogate foi recalculada em 100% das linhas das tabelas com casamento para provar que produção reproduz a regra documentada.
 
 ---
 

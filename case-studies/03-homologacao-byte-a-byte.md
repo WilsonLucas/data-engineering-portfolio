@@ -193,7 +193,7 @@ def analisa_pares(df_diff, coluna, top_n=20):
      .limit(top_n)
 ```
 
-**Exemplo de insight gerado:** a coluna `cd_municipio` divergia em 12.000 linhas porque o legado usava código IBGE sem zeros à esquerda, enquanto o novo sistema preservava o formato original da fonte. Causa raiz documentada → decisão de negócio: qual formato é o correto para o downstream.
+**Exemplo de insight gerado:** a coluna `cd_municipio` divergia em 12.000 linhas porque o legado usava código IBGE sem zeros à esquerda, enquanto o novo sistema preservava o formato original da fonte. Causa raiz documentada, que levou à decisão de negócio: qual formato é o correto para o downstream.
 
 ---
 

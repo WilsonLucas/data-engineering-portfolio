@@ -25,12 +25,12 @@ A **controller-driven architecture** inverte essa lógica: a configuração vive
 Arquitetura convencional:
   código define QUAIS tabelas processar
   código define COMO processar cada tabela
-  → N tabelas = N configurações de código
+  -> N tabelas = N configurações de código
 
 Arquitetura controller-driven:
   tabela Delta define QUAIS tabelas processar e COM QUAIS PARÂMETROS
   código define COMO processar (genérico, parametrizado)
-  → N tabelas = N linhas na tabela controller
+  -> N tabelas = N linhas na tabela controller
 ```
 
 ---
@@ -64,7 +64,7 @@ id | schema_fonte | tabela_fonte  | batch_flag | ativo
 1  | dbo          | tb_apolice    | 1          | true
 2  | dbo          | tb_sinistro   | 1          | true
 3  | dbo          | tb_segurado   | 2          | true
-4  | dbo          | tb_historico  | 2          | false  ← desabilitada sem alterar código
+4  | dbo          | tb_historico  | 2          | false  <- desabilitada sem alterar código
 ```
 
 O ADF lê esta tabela via `Lookup` e distribui a extração por `batch_flag`:
@@ -73,7 +73,7 @@ O ADF lê esta tabela via `Lookup` e distribui a extração por `batch_flag`:
 
 ---
 
-### 2. Tabela de Ingestão Landing → Bronze (`landing_to_bronze`)
+### 2. Tabela de Ingestão Landing para Bronze (`landing_to_bronze`)
 
 Define o mapeamento entre arquivos na zona landing e tabelas Bronze de destino.
 
@@ -111,9 +111,9 @@ CREATE TABLE controller.silver_notebooks (
 **O campo `seq` é o coração da orquestração:**
 
 ```
-seq=1: [notebook_clientes] [notebook_apolices] [notebook_produtos]  ← paralelo
-seq=2: [notebook_sinistros] [notebook_cobertura]                    ← paralelo, após seq=1
-seq=3: [notebook_fato_pricipal]                                     ← após seq=2
+seq=1: [notebook_clientes] [notebook_apolices] [notebook_produtos]  <- paralelo
+seq=2: [notebook_sinistros] [notebook_cobertura]                    <- paralelo, após seq=1
+seq=3: [notebook_fato_pricipal]                                     <- após seq=2
 ```
 
 Adicionar dependência entre notebooks é uma questão de ajustar o `seq` — sem alterar o orquestrador.
@@ -228,7 +228,7 @@ INSERT INTO controller.source_to_lake
 (id_tabela, schema_fonte, tabela_fonte, path_destino, batch_flag, ativo)
 VALUES (400, 'dbo', 'tb_nova_tabela', 'landing/tb_nova_tabela/', 2, true);
 
--- Adicionar mapeamento landing → Bronze
+-- Adicionar mapeamento landing -> Bronze
 INSERT INTO controller.landing_to_bronze
 (id_tabela, path_landing, catalog_destino, schema_destino, tabela_destino, estrategia_escrita, ativo)
 VALUES (400, 'landing/tb_nova_tabela/', 'catalog_prod', 'bronze', 'tb_nova_tabela', 'merge', true);

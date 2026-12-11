@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wilson Lucas &middot; Portfólio 2026 &middot; 25 slides</title>
+<title>Wilson Lucas &middot; Portfólio 2026 &middot; 28 slides</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -453,7 +453,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
 <div class="deck-progress" id="progress"></div>
 <nav class="deck-dots" id="dots"></nav>
 <div class="deck-counter" id="counter"></div>
-<div class="deck-hints" id="hints">&larr; &rarr; ou scroll</div>
+<div class="deck-hints" id="hints">setas ou scroll</div>
 
 <div class="deck" id="deck">
 
@@ -654,7 +654,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
     <p class="slide__subtitle">CASE STUDIES &middot; 2025&ndash;2026</p>
   </div>
   <h2 class="reveal slide__heading" style="margin-top:clamp(8px,1.2vh,14px);">
-    Nove projetos, uma <span style="color:var(--accent);">disciplina compartilhada</span>
+    Onze projetos, uma <span style="color:var(--accent);">disciplina compartilhada</span>
   </h2>
 
   <div class="reveal tier-row cols-2x2" style="margin-top:clamp(18px,2.5vh,28px);">
@@ -727,7 +727,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
       </div>
       <h4 style="color:var(--purple);">Migração Camada Semântica</h4>
       <p style="margin-top:0.3rem;">
-        Modernização em dois estágios: <strong style="color:var(--text);">Oracle &rarr; TDV &rarr; SAP Datasphere</strong>. Preservação do contrato de dados por domínio &mdash; nenhum consumidor percebeu diferença.
+        Modernização em dois estágios: <strong style="color:var(--text);">Oracle, TDV e SAP Datasphere</strong>. Preservação do contrato de dados por domínio &mdash; nenhum consumidor percebeu diferença.
       </p>
       <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:auto; padding-top:clamp(10px,1.5vh,14px);">
         <span class="tag tag-purple">3 plataformas</span>
@@ -769,16 +769,16 @@ blockquote strong { color: var(--accent); font-weight: 500; }
       onmouseleave="this.style.borderColor='';this.style.borderLeftColor='var(--gold)';this.style.transform='none';this.style.boxShadow='none'">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.4rem;">
         <span class="tier-sub" style="color:var(--gold); margin-bottom:0;">CASE 06 &middot; SETOR PÚBLICO &middot; GOOGLE CLOUD</span>
-        <span class="tag tag-gold">Azure Synapse &rarr; GCP</span>
+        <span class="tag tag-gold">Azure Synapse para GCP</span>
       </div>
       <h4 style="color:var(--gold);">Migração de Lakehouse para Google Cloud</h4>
       <p style="margin-top:0.3rem;">
         12,4 TB e ~1.260 tabelas de Delta Lake para <strong style="color:var(--text);">Apache Iceberg + BigQuery</strong>, com Composer, Dataproc Serverless e CDC. Contrato de camadas novo: Prata por origem, MATCH só na Ouro.
       </p>
       <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:auto; padding-top:clamp(10px,1.5vh,14px);">
-        <span class="tag tag-gold">542 Iceberg</span>
+        <span class="tag tag-gold">602 tabelas em prod</span>
         <span class="tag tag-accent">221 CDC</span>
-        <span class="tag tag-green">52 Ouro</span>
+        <span class="tag tag-green">4 datamarts</span>
         <span class="tag tag-dim">Em produção</span>
       </div>
     </div>
@@ -792,11 +792,11 @@ blockquote strong { color: var(--accent); font-weight: 500; }
       </div>
       <h4 style="color:var(--purple);">SAP Datasphere virtualizado em Databricks</h4>
       <p style="margin-top:0.3rem;">
-        View federada sem cópia de dados, consumo filtrado por segmento e job Serverless promovido por <strong style="color:var(--text);">CI/CD em três ambientes</strong>. Incidente de produção isolado como interno ao SAP e resolvido no mesmo dia.
+        View federada sem cópia, depois <strong style="color:var(--text);">4 conjuntos materializados com MERGE incremental</strong>, o maior com 81 milhões de linhas carregadas em 2 horas. Job diário promovido por CI/CD em três ambientes.
       </p>
       <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:auto; padding-top:clamp(10px,1.5vh,14px);">
         <span class="tag tag-purple">dev &middot; hmg &middot; prd</span>
-        <span class="tag tag-accent">Unity Catalog</span>
+        <span class="tag tag-accent">81M linhas</span>
         <span class="tag tag-gold">Em produção</span>
       </div>
     </div>
@@ -824,7 +824,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
       onmouseleave="this.style.borderColor='';this.style.borderLeftColor='var(--accent)';this.style.transform='none';this.style.boxShadow='none'">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.4rem;">
         <span class="tier-sub" style="color:var(--accent); margin-bottom:0;">CASE 09 &middot; BENS DE CONSUMO &middot; LATAM</span>
-        <span class="tag tag-accent">KNIME &rarr; PySpark</span>
+        <span class="tag tag-accent">KNIME para PySpark</span>
       </div>
       <h4 style="color:var(--accent);">Validação de paridade bug a bug</h4>
       <p style="margin-top:0.3rem;">
@@ -832,7 +832,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
       </p>
       <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:auto; padding-top:clamp(10px,1.5vh,14px);">
         <span class="tag tag-accent">133 relatórios</span>
-        <span class="tag tag-gold">118 diagnósticos</span>
+        <span class="tag tag-gold">43 de 51 idênticas</span>
         <span class="tag tag-green">5 países</span>
       </div>
     </div>
@@ -841,12 +841,71 @@ blockquote strong { color: var(--accent); font-weight: 500; }
 
   <div class="reveal bottom-bar">
     <p>
-      Quatro cases de 2026 em <strong>seis setores e duas nuvens</strong>. O quinto, um case técnico de processo seletivo, está público e reproduzível no GitHub (Medallion + Unity Catalog em Databricks Free Edition).
+      Seis cases de 2026 em <strong>seis setores e duas nuvens</strong> (os cases 10 e 11 vêm a seguir). Um case técnico de processo seletivo está público e reproduzível no GitHub (Medallion + Unity Catalog em Databricks Free Edition).
     </p>
     <div class="bottom-bar__tags">
       <span class="tag tag-accent">Azure + GCP</span>
       <span class="tag tag-gold">SAP</span>
       <span class="tag tag-green">1 repo público</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE 5C — CASE STUDIES 2026 (dezembro)                               -->
+<!-- ===================================================================== -->
+<section class="slide">
+  <div class="reveal">
+    <p class="slide__subtitle">CASE STUDIES &middot; 2026 &middot; NOVOS</p>
+  </div>
+  <h2 class="reveal slide__heading" style="margin-top:clamp(8px,1.2vh,14px);">
+    Dados por API, <span style="color:var(--accent);">nos dois sentidos</span>
+  </h2>
+
+  <div class="reveal tier-row cols-2x2" style="margin-top:clamp(18px,2.5vh,28px);">
+
+    <div class="tier-card" style="border-left:3px solid var(--purple);">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.4rem;">
+        <span class="tier-sub" style="color:var(--purple); margin-bottom:0;">CASE 10 &middot; ENERGIA &middot; ÓLEO E GÁS</span>
+        <span class="tag tag-purple">Azure API Management</span>
+      </div>
+      <h4 style="color:var(--purple);">Publicar dados SAP como API</h4>
+      <p style="margin-top:0.3rem;">
+        Operações GET geradas de um padrão escrito, gravadas com cópia e conferência, e <strong style="color:var(--text);">lint da esteira reproduzido localmente</strong>: de 7 erros para 0.
+      </p>
+      <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:auto; padding-top:clamp(10px,1.5vh,14px);">
+        <span class="tag tag-purple">21 operações</span>
+        <span class="tag tag-gold">3 GETs novos</span>
+        <span class="tag tag-green">Spectral</span>
+      </div>
+    </div>
+
+    <div class="tier-card" style="border-left:3px solid var(--gold);">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.4rem;">
+        <span class="tier-sub" style="color:var(--gold); margin-bottom:0;">CASE 11 &middot; SETOR PÚBLICO &middot; MPE</span>
+        <span class="tag tag-gold">Ingestão de API</span>
+      </div>
+      <h4 style="color:var(--gold);">Consumir API externa e provar o conteúdo</h4>
+      <p style="margin-top:0.3rem;">
+        Ingestão diária de API de fornecedor com <strong style="color:var(--text);">reconciliação por dia, por id e por coluna</strong>, e problemas da API entregues como coleção executável.
+      </p>
+      <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:auto; padding-top:clamp(10px,1.5vh,14px);">
+        <span class="tag tag-gold">168.587 = API</span>
+        <span class="tag tag-accent">176 dias, 0 diferença</span>
+        <span class="tag tag-green">Em produção</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="reveal bottom-bar">
+    <p>
+      Publicar e consumir dados por API pedem a mesma disciplina do lakehouse: <strong>padrão escrito, mudança com cópia, conferência contra a origem</strong>.
+    </p>
+    <div class="bottom-bar__tags">
+      <span class="tag tag-accent">REST</span>
+      <span class="tag tag-gold">OpenAPI</span>
+      <span class="tag tag-green">Auditável</span>
     </div>
   </div>
 </section>
@@ -896,7 +955,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
       </defs>
 
       <!-- Row label -->
-      <text x="20" y="40" font-family="'Fira Code',monospace" font-size="11" fill="#6b7fa0" letter-spacing="2">INGESTÃO &rarr; LAKEHOUSE</text>
+      <text x="20" y="40" font-family="'Fira Code',monospace" font-size="11" fill="#6b7fa0" letter-spacing="2">INGESTÃO PARA LAKEHOUSE</text>
 
       <!-- STAGE 1: SQL Server -->
       <rect x="30" y="100" width="200" height="120" rx="14" fill="rgba(96,165,250,0.08)" stroke="#60a5fa" stroke-width="1.8" filter="url(#arch-glow-c1)"/>
@@ -982,7 +1041,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
     <div class="bottom-bar__tags">
       <span class="tag tag-accent">433 Bronze</span>
       <span class="tag tag-cyan">50 Silver MERGE</span>
-      <span class="tag tag-gold">45 &rarr; 18 min</span>
+      <span class="tag tag-gold">45 para 18 min</span>
       <span class="tag tag-green">0 inconsistência</span>
     </div>
   </div>
@@ -1142,7 +1201,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
           <h4 style="font-family:var(--font-display); font-style:italic; font-size:clamp(1.05rem,1.5vw,1.3rem); color:var(--green);">Causa Raiz</h4>
         </div>
         <p style="font-family:var(--font-editorial); font-style:italic; font-size:clamp(0.85rem,1.1vw,1rem); color:var(--text-dim); line-height:1.5;">
-          Para cada FAIL, distribuição dos pares (valor legado &rarr; valor novo). <strong style="color:var(--text); font-weight:500;">OPENROWSET</strong> cross-env &mdash; dev lê prod sem mover byte.
+          Para cada FAIL, distribuição dos pares (valor legado e valor novo). <strong style="color:var(--text); font-weight:500;">OPENROWSET</strong> cross-env &mdash; dev lê prod sem mover byte.
         </p>
         <span class="tag tag-green" style="margin-top:0.6rem; display:inline-block;">55 colunas documentadas</span>
       </div>
@@ -1274,7 +1333,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
 <section class="slide">
   <div class="reveal" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
     <div>
-      <p class="slide__subtitle" style="color:var(--gold);">CASE 06 &middot; SETOR PÚBLICO &middot; AZURE SYNAPSE &rarr; GOOGLE CLOUD</p>
+      <p class="slide__subtitle" style="color:var(--gold);">CASE 06 &middot; SETOR PÚBLICO &middot; AZURE SYNAPSE PARA GOOGLE CLOUD</p>
       <h2 class="slide__heading" style="margin-top:clamp(6px,0.8vh,10px); font-size:clamp(28px,4.6vw,48px);">
         Migração de lakehouse <span style="color:var(--gold);">para Google Cloud</span>
       </h2>
@@ -1319,14 +1378,14 @@ blockquote strong { color: var(--accent); font-weight: 500; }
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:clamp(8px,1.2vw,14px); align-content:center;">
 
         <div class="stat-card" style="display:flex; flex-direction:column; justify-content:center; text-align:center; padding:clamp(10px,1.5vh,16px);">
-          <div class="big-stat" style="color:var(--gold); font-size:clamp(1.6rem,3vw,2.6rem);">542</div>
-          <div class="stat-lbl" style="margin-top:0.4rem;">TABELAS ICEBERG</div>
-          <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.76rem; color:var(--text-dim); margin-top:0.3rem; line-height:1.35;">Bronze publicado no BigQuery</p>
+          <div class="big-stat" style="color:var(--gold); font-size:clamp(1.6rem,3vw,2.6rem);">602</div>
+          <div class="stat-lbl" style="margin-top:0.4rem;">TABELAS EM PRODUÇÃO</div>
+          <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.76rem; color:var(--text-dim); margin-top:0.3rem; line-height:1.35;">298 Bronze, 212 Prata, 92 Ouro</p>
         </div>
         <div class="stat-card" style="display:flex; flex-direction:column; justify-content:center; text-align:center; padding:clamp(10px,1.5vh,16px);">
           <div class="big-stat" style="color:var(--accent); font-size:clamp(1.6rem,3vw,2.6rem);">221</div>
           <div class="stat-lbl" style="margin-top:0.4rem;">TABELAS COM CDC</div>
-          <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.76rem; color:var(--text-dim); margin-top:0.3rem; line-height:1.35;">SQL Server on-prem &rarr; GCP</p>
+          <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.76rem; color:var(--text-dim); margin-top:0.3rem; line-height:1.35;">SQL Server on-prem para GCP</p>
         </div>
         <div class="stat-card" style="display:flex; flex-direction:column; justify-content:center; text-align:center; padding:clamp(10px,1.5vh,16px);">
           <div class="big-stat" style="color:var(--green); font-size:clamp(1.6rem,3vw,2.6rem);">52</div>
@@ -1386,7 +1445,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
           <h4 style="font-family:var(--font-display); font-style:italic; font-size:clamp(1rem,1.4vw,1.25rem); color:var(--accent);">Três ambientes por esteira</h4>
         </div>
         <p style="font-family:var(--font-editorial); font-style:italic; font-size:clamp(0.82rem,1.05vw,0.95rem); color:var(--text-dim); line-height:1.5;">
-          Job multi-task Serverless (referência &rarr; view federada &rarr; view de consumo por segmento) promovido por Azure DevOps: CI com pacote versionado, CD dev &rarr; hmg &rarr; prd.
+          Job multi-task Serverless (referência, view federada e view de consumo por segmento) promovido por Azure DevOps: CI com pacote versionado, CD em dev, hmg e prd.
         </p>
         <span class="tag tag-accent" style="margin-top:0.5rem; display:inline-block;">3 PRs &middot; 3 ambientes verdes &middot; 1&ndash;2 min por execução</span>
       </div>
@@ -1396,7 +1455,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
           <h4 style="font-family:var(--font-display); font-style:italic; font-size:clamp(1rem,1.4vw,1.25rem); color:var(--gold);">Incidente isolado no SAP</h4>
         </div>
         <p style="font-family:var(--font-editorial); font-style:italic; font-size:clamp(0.82rem,1.05vw,0.95rem); color:var(--text-dim); line-height:1.5;">
-          Primeiro run de produção falhou na cadeia Datasphere &rarr; BW on-premise (Cloud Connector). Reproduzido no Data Preview do Datasphere e rastreado por linhagem em três espaços. Corrigido no mesmo dia.
+          Primeiro run de produção falhou na cadeia entre Datasphere e BW on-premise (Cloud Connector). Reproduzido no Data Preview do Datasphere e rastreado por linhagem em três espaços. Corrigido no mesmo dia.
         </p>
         <span class="tag tag-gold" style="margin-top:0.5rem; display:inline-block;">Go-live mantido</span>
       </div>
@@ -1529,7 +1588,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
 <section class="slide">
   <div class="reveal" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
     <div>
-      <p class="slide__subtitle" style="color:var(--accent);">CASE 09 &middot; BENS DE CONSUMO &middot; LATAM &middot; KNIME &rarr; PYSPARK</p>
+      <p class="slide__subtitle" style="color:var(--accent);">CASE 09 &middot; BENS DE CONSUMO &middot; LATAM &middot; KNIME PARA PYSPARK</p>
       <h2 class="slide__heading" style="margin-top:clamp(6px,0.8vh,10px); font-size:clamp(28px,4.6vw,48px);">
         Validação de paridade <span style="color:var(--accent);">bug a bug</span>
       </h2>
@@ -1609,6 +1668,176 @@ blockquote strong { color: var(--accent); font-weight: 500; }
 </section>
 
 <!-- ===================================================================== -->
+<!-- SLIDE — CASE 10                                                      -->
+<!-- ===================================================================== -->
+<section class="slide">
+  <div class="reveal" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+    <div>
+      <p class="slide__subtitle" style="color:var(--purple);">CASE 10 &middot; ENERGIA &middot; ÓLEO E GÁS &middot; APIS DE DADOS</p>
+      <h2 class="slide__heading" style="margin-top:clamp(6px,0.8vh,10px); font-size:clamp(28px,4.6vw,48px);">
+        APIs de dados SAP em <span style="color:var(--purple);">Azure API Management</span>
+      </h2>
+    </div>
+    <span class="tag tag-purple">Grande porte &middot; NDA</span>
+  </div>
+
+  <div class="reveal" style="margin-top:clamp(12px,1.8vh,18px); flex:1; display:grid; grid-template-columns:1.15fr 0.85fr; gap:clamp(14px,1.8vw,22px); align-items:stretch;">
+    <div style="display:flex; flex-direction:column; gap:clamp(8px,1.2vh,12px);">
+
+      <div style="background:linear-gradient(135deg, var(--surface) 0%, rgba(167,139,250,0.04) 100%); border:1px solid rgba(167,139,250,0.2); border-radius:14px; padding:clamp(12px,1.8vh,18px) clamp(14px,1.8vw,20px);">
+        <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:0.4rem;">
+          <div style="width:34px; height:34px; border-radius:10px; background:rgba(167,139,250,0.12); border:1px solid rgba(167,139,250,0.3); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; color:var(--purple);">01</div>
+          <h4 style="font-family:var(--font-display); font-style:italic; font-size:clamp(1rem,1.4vw,1.25rem); color:var(--purple);">Padrão antes da primeira operação</h4>
+        </div>
+        <p style="font-family:var(--font-editorial); font-style:italic; font-size:clamp(0.82rem,1.05vw,0.95rem); color:var(--text-dim); line-height:1.5;">
+          Operações existentes lidas pela API de gerenciamento e comparadas campo a campo. Toda operação nova é gerada do padrão escrito; nenhuma é clonada.
+        </p>
+        <span class="tag tag-purple" style="margin-top:0.5rem; display:inline-block;">Divergências antigas listadas como não repetir</span>
+      </div>
+      <div style="background:linear-gradient(135deg, var(--surface) 0%, rgba(212,160,23,0.04) 100%); border:1px solid rgba(212,160,23,0.2); border-radius:14px; padding:clamp(12px,1.8vh,18px) clamp(14px,1.8vw,20px);">
+        <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:0.4rem;">
+          <div style="width:34px; height:34px; border-radius:10px; background:rgba(212,160,23,0.12); border:1px solid rgba(212,160,23,0.3); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; color:var(--gold);">02</div>
+          <h4 style="font-family:var(--font-display); font-style:italic; font-size:clamp(1rem,1.4vw,1.25rem); color:var(--gold);">Ferramental com cópia e conferência</h4>
+        </div>
+        <p style="font-family:var(--font-editorial); font-style:italic; font-size:clamp(0.82rem,1.05vw,0.95rem); color:var(--text-dim); line-height:1.5;">
+          Scripts com simulação por padrão e aplicação explícita. Antes de gravar, cópia da API; depois, conferência de que <strong style="color:var(--text); font-weight:500;">só mudou o que devia</strong>.
+        </p>
+        <span class="tag tag-gold" style="margin-top:0.5rem; display:inline-block;">Policy e operações antigas intactas</span>
+      </div>
+      <div style="background:linear-gradient(135deg, var(--surface) 0%, rgba(63,185,80,0.04) 100%); border:1px solid rgba(63,185,80,0.2); border-radius:14px; padding:clamp(12px,1.8vh,18px) clamp(14px,1.8vw,20px);">
+        <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:0.4rem;">
+          <div style="width:34px; height:34px; border-radius:10px; background:rgba(63,185,80,0.12); border:1px solid rgba(63,185,80,0.3); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; color:var(--green);">03</div>
+          <h4 style="font-family:var(--font-display); font-style:italic; font-size:clamp(1rem,1.4vw,1.25rem); color:var(--green);">Gate reproduzido localmente</h4>
+        </div>
+        <p style="font-family:var(--font-editorial); font-style:italic; font-size:clamp(0.82rem,1.05vw,0.95rem); color:var(--text-dim); line-height:1.5;">
+          O lint Spectral da esteira de outro time roda na máquina. A reprovação virou lista de correções com escopo mínimo, aprovada pelo dono.
+        </p>
+        <span class="tag tag-green" style="margin-top:0.5rem; display:inline-block;">19 mudanças, rodada seguinte aprovada</span>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:clamp(8px,1.2vw,14px); align-content:center;">
+
+        <div class="stat-card" style="display:flex; flex-direction:column; justify-content:center; text-align:center; padding:clamp(10px,1.5vh,16px);">
+          <div class="big-stat" style="color:var(--purple); font-size:clamp(1.6rem,3vw,2.6rem);">21</div>
+          <div class="stat-lbl" style="margin-top:0.4rem;">OPERAÇÕES</div>
+          <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.76rem; color:var(--text-dim); margin-top:0.3rem; line-height:1.35;">na API ao fim do ciclo</p>
+        </div>
+        <div class="stat-card" style="display:flex; flex-direction:column; justify-content:center; text-align:center; padding:clamp(10px,1.5vh,16px);">
+          <div class="big-stat" style="color:var(--gold); font-size:clamp(1.6rem,3vw,2.6rem);">3</div>
+          <div class="stat-lbl" style="margin-top:0.4rem;">GETS NOVOS</div>
+          <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.76rem; color:var(--text-dim); margin-top:0.3rem; line-height:1.35;">resposta 200 após o deploy</p>
+        </div>
+        <div class="stat-card" style="display:flex; flex-direction:column; justify-content:center; text-align:center; padding:clamp(10px,1.5vh,16px);">
+          <div class="big-stat" style="color:var(--green); font-size:clamp(1.6rem,3vw,2.6rem);">0</div>
+          <div class="stat-lbl" style="margin-top:0.4rem;">ERROS DE LINT</div>
+          <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.76rem; color:var(--text-dim); margin-top:0.3rem; line-height:1.35;">eram 7 na primeira rodada</p>
+        </div>
+        <div class="stat-card" style="display:flex; flex-direction:column; justify-content:center; text-align:center; padding:clamp(10px,1.5vh,16px);">
+          <div class="big-stat" style="color:var(--accent); font-size:clamp(1.6rem,3vw,2.6rem);">0</div>
+          <div class="stat-lbl" style="margin-top:0.4rem;">SEGREDOS LIDOS</div>
+          <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.76rem; color:var(--text-dim); margin-top:0.3rem; line-height:1.35;">segredos fora de alcance</p>
+        </div>
+    </div>
+  </div>
+
+  <div class="reveal bottom-bar">
+    <p>
+      Em API compartilhada, a pergunta depois de gravar não é &quot;funcionou?&quot;, e sim <strong>&quot;mudou só o que eu queria?&quot;</strong>. A conferência automática responde em segundos.
+    </p>
+    <div class="bottom-bar__tags">
+      <span class="tag tag-purple">API Management</span>
+      <span class="tag tag-gold">OpenAPI</span>
+      <span class="tag tag-green">Spectral</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- SLIDE — CASE 11                                                      -->
+<!-- ===================================================================== -->
+<section class="slide">
+  <div class="reveal" style="display:flex; align-items:center; justify-content:space-between; gap:1rem;">
+    <div>
+      <p class="slide__subtitle" style="color:var(--gold);">CASE 11 &middot; SETOR PÚBLICO &middot; INGESTÃO DE API</p>
+      <h2 class="slide__heading" style="margin-top:clamp(6px,0.8vh,10px); font-size:clamp(28px,4.6vw,48px);">
+        Ingestão de API com <span style="color:var(--gold);">reconciliação por registro</span>
+      </h2>
+    </div>
+    <span class="tag tag-gold">Agência pública &middot; NDA</span>
+  </div>
+
+  <div class="reveal" style="margin-top:clamp(12px,1.8vh,18px); flex:1; display:grid; grid-template-columns:1.15fr 0.85fr; gap:clamp(14px,1.8vw,22px); align-items:stretch;">
+    <div style="display:flex; flex-direction:column; gap:clamp(8px,1.2vh,12px);">
+
+      <div style="background:linear-gradient(135deg, var(--surface) 0%, rgba(212,160,23,0.04) 100%); border:1px solid rgba(212,160,23,0.2); border-radius:14px; padding:clamp(12px,1.8vh,18px) clamp(14px,1.8vw,20px);">
+        <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:0.4rem;">
+          <div style="width:34px; height:34px; border-radius:10px; background:rgba(212,160,23,0.12); border:1px solid rgba(212,160,23,0.3); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; color:var(--gold);">01</div>
+          <h4 style="font-family:var(--font-display); font-style:italic; font-size:clamp(1rem,1.4vw,1.25rem); color:var(--gold);">Triangulação de três rotas</h4>
+        </div>
+        <p style="font-family:var(--font-editorial); font-style:italic; font-size:clamp(0.82rem,1.05vw,0.95rem); color:var(--text-dim); line-height:1.5;">
+          Índice por mês para ids, detalhes por dia para volume, consulta por id para conteúdo. A API não informa total; as três juntas fecham volume, identidade e conteúdo.
+        </p>
+        <span class="tag tag-gold" style="margin-top:0.5rem; display:inline-block;">176 dias, 0 com diferença</span>
+      </div>
+      <div style="background:linear-gradient(135deg, var(--surface) 0%, rgba(0,180,255,0.04) 100%); border:1px solid rgba(0,180,255,0.2); border-radius:14px; padding:clamp(12px,1.8vh,18px) clamp(14px,1.8vw,20px);">
+        <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:0.4rem;">
+          <div style="width:34px; height:34px; border-radius:10px; background:rgba(0,180,255,0.12); border:1px solid rgba(0,180,255,0.3); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; color:var(--accent);">02</div>
+          <h4 style="font-family:var(--font-display); font-style:italic; font-size:clamp(1rem,1.4vw,1.25rem); color:var(--accent);">Bronze guarda o original</h4>
+        </div>
+        <p style="font-family:var(--font-editorial); font-style:italic; font-size:clamp(0.82rem,1.05vw,0.95rem); color:var(--text-dim); line-height:1.5;">
+          Custo chegou como texto livre em 3.146 atendimentos. A Prata converte para decimal; o Bronze preserva o texto. O achado foi documentado, não <strong style="color:var(--text); font-weight:500;">corrigido em silêncio</strong>.
+        </p>
+        <span class="tag tag-accent" style="margin-top:0.5rem; display:inline-block;">Contagem por dia de integração</span>
+      </div>
+      <div style="background:linear-gradient(135deg, var(--surface) 0%, rgba(63,185,80,0.04) 100%); border:1px solid rgba(63,185,80,0.2); border-radius:14px; padding:clamp(12px,1.8vh,18px) clamp(14px,1.8vw,20px);">
+        <div style="display:flex; align-items:center; gap:0.8rem; margin-bottom:0.4rem;">
+          <div style="width:34px; height:34px; border-radius:10px; background:rgba(63,185,80,0.12); border:1px solid rgba(63,185,80,0.3); display:flex; align-items:center; justify-content:center; font-family:var(--font-mono); font-weight:700; color:var(--green);">03</div>
+          <h4 style="font-family:var(--font-display); font-style:italic; font-size:clamp(1rem,1.4vw,1.25rem); color:var(--green);">Problema da API vira prova</h4>
+        </div>
+        <p style="font-family:var(--font-editorial); font-style:italic; font-size:clamp(0.82rem,1.05vw,0.95rem); color:var(--text-dim); line-height:1.5;">
+          Publicação retroativa, correção sem sinal, 404 por id, filtro ignorado: cada problema virou uma requisição que o fornecedor executa e vê falhar.
+        </p>
+        <span class="tag tag-green" style="margin-top:0.5rem; display:inline-block;">38 requisições, 62/62 verificações</span>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:clamp(8px,1.2vw,14px); align-content:center;">
+
+        <div class="stat-card" style="display:flex; flex-direction:column; justify-content:center; text-align:center; padding:clamp(10px,1.5vh,16px);">
+          <div class="big-stat" style="color:var(--gold); font-size:clamp(1.6rem,3vw,2.6rem);">168.587</div>
+          <div class="stat-lbl" style="margin-top:0.4rem;">ATENDIMENTOS</div>
+          <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.76rem; color:var(--text-dim); margin-top:0.3rem; line-height:1.35;">Prata igual à API</p>
+        </div>
+        <div class="stat-card" style="display:flex; flex-direction:column; justify-content:center; text-align:center; padding:clamp(10px,1.5vh,16px);">
+          <div class="big-stat" style="color:var(--accent); font-size:clamp(1.6rem,3vw,2.6rem);">176</div>
+          <div class="stat-lbl" style="margin-top:0.4rem;">DIAS CONFERIDOS</div>
+          <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.76rem; color:var(--text-dim); margin-top:0.3rem; line-height:1.35;">zero com diferença</p>
+        </div>
+        <div class="stat-card" style="display:flex; flex-direction:column; justify-content:center; text-align:center; padding:clamp(10px,1.5vh,16px);">
+          <div class="big-stat" style="color:var(--green); font-size:clamp(1.6rem,3vw,2.6rem);">468/473</div>
+          <div class="stat-lbl" style="margin-top:0.4rem;">IDÊNTICOS POR ID</div>
+          <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.76rem; color:var(--text-dim); margin-top:0.3rem; line-height:1.35;">5 explicados por texto livre</p>
+        </div>
+        <div class="stat-card" style="display:flex; flex-direction:column; justify-content:center; text-align:center; padding:clamp(10px,1.5vh,16px);">
+          <div class="big-stat" style="color:var(--purple); font-size:clamp(1.6rem,3vw,2.6rem);">12</div>
+          <div class="stat-lbl" style="margin-top:0.4rem;">PROBLEMAS DA API</div>
+          <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.76rem; color:var(--text-dim); margin-top:0.3rem; line-height:1.35;">documentados com prova</p>
+        </div>
+    </div>
+  </div>
+
+  <div class="reveal bottom-bar">
+    <p>
+      Boa parte dos &quot;registros faltando&quot; ainda não tinha sido publicada. <strong>Separar atraso de perda</strong> mudou a conversa com o fornecedor.
+    </p>
+    <div class="bottom-bar__tags">
+      <span class="tag tag-gold">Azure Synapse</span>
+      <span class="tag tag-accent">API REST</span>
+      <span class="tag tag-green">Postman + newman</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
 <!-- SLIDE 11 — RESULTADOS DOS CASES (timeline)                            -->
 <!-- ===================================================================== -->
 <section class="slide">
@@ -1627,7 +1856,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
       <div class="tl-title">Medallion &amp; Controller</div>
       <div class="tl-desc">financial services</div>
       <div class="tl-detail">
-        433 tabelas Bronze catalogadas no Unity Catalog. 17 Silver homologadas linha-a-linha vs. procedures T-SQL legadas. Ciclo Silver de 45 min &rarr; 18 min via paralelismo controlado por campo <code style="font-family:var(--font-mono); color:var(--accent);">seq</code>.
+        433 tabelas Bronze catalogadas no Unity Catalog. 17 Silver homologadas linha-a-linha vs. procedures T-SQL legadas. Ciclo Silver de 45 min para 18 min via paralelismo controlado por campo <code style="font-family:var(--font-mono); color:var(--accent);">seq</code>.
       </div>
       <span class="tl-stat" style="background:var(--accent-dim); color:var(--accent);">0 inconsistência BI</span>
     </div>
@@ -1660,7 +1889,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
       <div class="tl-title">Datasphere Migration</div>
       <div class="tl-desc">corporativo SAP</div>
       <div class="tl-detail">
-        Migração incremental Oracle &rarr; TDV &rarr; SAP Datasphere. Nenhum consumidor downstream reportou quebra de comportamento. Sustentação da base Oracle de missão crítica em paralelo.
+        Migração incremental Oracle, TDV e SAP Datasphere. Nenhum consumidor downstream reportou quebra de comportamento. Sustentação da base Oracle de missão crítica em paralelo.
       </div>
       <span class="tl-stat" style="background:var(--purple-dim); color:var(--purple);">Contrato preservado</span>
     </div>
@@ -1696,10 +1925,10 @@ blockquote strong { color: var(--accent); font-weight: 500; }
     <div class="tl-col">
       <div class="tl-dot" style="border-color:var(--gold);"></div>
       <div class="tl-year" style="color:var(--gold);">Case 06</div>
-      <div class="tl-title">Synapse &rarr; GCP</div>
+      <div class="tl-title">Synapse para GCP</div>
       <div class="tl-desc">setor público</div>
       <div class="tl-detail">
-        542 tabelas Iceberg no BigQuery, 221 com CDC, 52 objetos Ouro em 2 datamarts. 24 dimensões equivalentes ao Synapse na baseline, datamart piloto fechando inteiro. Defeitos herdados corrigidos em vez de reproduzidos.
+        602 tabelas em produção (298 Bronze, 212 Prata, 92 Ouro) em 4 datamarts, 221 com CDC. Documento de arquitetura conferido afirmação por afirmação contra produção. Defeitos herdados corrigidos em vez de reproduzidos.
       </div>
       <span class="tl-stat" style="background:var(--gold-dim); color:var(--gold);">Em produção</span>
     </div>
@@ -1707,12 +1936,12 @@ blockquote strong { color: var(--accent); font-weight: 500; }
     <div class="tl-col">
       <div class="tl-dot" style="border-color:var(--purple);"></div>
       <div class="tl-year" style="color:var(--purple);">Case 07</div>
-      <div class="tl-title">Datasphere &rarr; Databricks</div>
+      <div class="tl-title">Datasphere para Databricks</div>
       <div class="tl-desc">energia &middot; óleo e gás</div>
       <div class="tl-detail">
-        View federada sem cópia, job Serverless em 3 ambientes por esteira Azure DevOps, incidente de produção isolado como interno ao SAP e resolvido no mesmo dia. View curada com 34 colunas e 4 erros de transcrição evitados.
+        View federada sem cópia e depois 4 conjuntos de manutenção materializados com MERGE incremental: 81 milhões de linhas carregadas em 2 horas, incremental diário de cerca de 12 minutos.
       </div>
-      <span class="tl-stat" style="background:var(--purple-dim); color:var(--purple);">0 bytes copiados</span>
+      <span class="tl-stat" style="background:var(--purple-dim); color:var(--purple);">12 tasks diárias</span>
     </div>
 
     <div class="tl-col">
@@ -1729,10 +1958,10 @@ blockquote strong { color: var(--accent); font-weight: 500; }
     <div class="tl-col">
       <div class="tl-dot" style="border-color:var(--accent);"></div>
       <div class="tl-year" style="color:var(--accent);">Case 09</div>
-      <div class="tl-title">KNIME &rarr; PySpark</div>
+      <div class="tl-title">KNIME para PySpark</div>
       <div class="tl-desc">bens de consumo LATAM</div>
       <div class="tl-detail">
-        133 execuções de validação, 118 com diagnóstico automático de causa raiz, 39 dashboards. Validador que separa artefato de encoding de diferença de lógica &mdash; relatório com 10 mil divergências vira ruído sem isso.
+        133 execuções de validação, 118 com diagnóstico automático. Pipeline de entrega em três etapas; na execução do cliente, 43 de 51 saídas idênticas ao KNIME e 8 diferenças explicadas por insumo.
       </div>
       <span class="tl-stat" style="background:var(--accent-dim); color:var(--accent);">Paridade auditável</span>
     </div>
@@ -1831,7 +2060,7 @@ blockquote strong { color: var(--accent); font-weight: 500; }
         Tabelas Delta na camada <code style="font-family:var(--font-mono); color:var(--accent);">&lt;catalog&gt;.controller</code> parametrizam <strong style="color:var(--text);">toda a execução</strong>. Inserir uma linha é incorporar a tabela.
       </p>
       <div style="margin-top:clamp(14px,2vh,20px); display:flex; flex-direction:column; gap:0.5rem;">
-        <div style="display:flex; align-items:center; gap:0.5rem;"><span class="tag tag-accent">source_to_lake</span><span style="font-family:var(--font-editorial); font-style:italic; font-size:0.92rem; color:var(--text-dim);">extração SQL Server &rarr; ADLS</span></div>
+        <div style="display:flex; align-items:center; gap:0.5rem;"><span class="tag tag-accent">source_to_lake</span><span style="font-family:var(--font-editorial); font-style:italic; font-size:0.92rem; color:var(--text-dim);">extração SQL Server para ADLS</span></div>
         <div style="display:flex; align-items:center; gap:0.5rem;"><span class="tag tag-accent">landing_to_bronze</span><span style="font-family:var(--font-editorial); font-style:italic; font-size:0.92rem; color:var(--text-dim);">conversão Delta</span></div>
         <div style="display:flex; align-items:center; gap:0.5rem;"><span class="tag tag-accent">silver_notebooks</span><span style="font-family:var(--font-editorial); font-style:italic; font-size:0.92rem; color:var(--text-dim);">orquestração com <code style="font-family:var(--font-mono);">seq</code></span></div>
       </div>
@@ -2031,7 +2260,7 @@ df.write.<span class="fn">format</span>(<span class="str">"delta"</span>) \
         </div>
       </div>
       <p style="font-family:var(--font-editorial); font-style:italic; font-size:clamp(0.92rem,1.2vw,1.05rem); color:var(--text-dim); line-height:1.55; margin-top:0.4rem;">
-        Para cada coluna FAIL: <strong style="color:var(--text);">distribuição dos pares</strong> (valor legado &rarr; valor novo). Toda divergência classificada: corrigir, aceitar melhoria, investigar.
+        Para cada coluna FAIL: <strong style="color:var(--text);">distribuição dos pares</strong> (valor legado e valor novo). Toda divergência classificada: corrigir, aceitar melhoria, investigar.
       </p>
       <div style="margin-top:auto; padding-top:clamp(12px,1.8vh,16px); border-top:1px solid var(--border);">
         <p style="font-family:var(--font-mono); font-size:0.7rem; color:var(--text-dim); margin-bottom:0.3rem;">EVIDÊNCIA</p>
@@ -2085,9 +2314,9 @@ df.write.<span class="fn">format</span>(<span class="str">"delta"</span>) \
     </div>
 
     <div class="stat-card purple" style="display:flex; flex-direction:column; justify-content:center; text-align:center;">
-      <div class="big-stat" style="color:var(--purple);">542</div>
-      <div class="stat-lbl" style="margin-top:0.8rem;">TABELAS ICEBERG</div>
-      <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.8rem; color:var(--text-dim); margin-top:0.5rem; line-height:1.4;">Synapse &rarr; BigQuery, 221 com CDC</p>
+      <div class="big-stat" style="color:var(--purple);">602</div>
+      <div class="stat-lbl" style="margin-top:0.8rem;">TABELAS EM PRODUÇÃO</div>
+      <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.8rem; color:var(--text-dim); margin-top:0.5rem; line-height:1.4;">Synapse para BigQuery, 221 com CDC</p>
     </div>
 
     <div class="stat-card orange" style="display:flex; flex-direction:column; justify-content:center; text-align:center;">
@@ -2217,7 +2446,7 @@ df.write.<span class="fn">format</span>(<span class="str">"delta"</span>) \
       </p>
       <div style="margin-top:auto; padding-top:clamp(10px,1.5vh,14px); border-top:1px solid var(--border);">
         <p style="font-family:var(--font-mono); font-size:0.65rem; color:var(--text-dim); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:0.3rem;">Na prática</p>
-        <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.82rem; color:var(--text-dim); line-height:1.45;">Onboarding de novos notebooks: 2-3 horas &rarr; 20-30 minutos com template.</p>
+        <p style="font-family:var(--font-editorial); font-style:italic; font-size:0.82rem; color:var(--text-dim); line-height:1.45;">Onboarding de novos notebooks: de 2-3 horas para 20-30 minutos com template.</p>
       </div>
     </div>
 

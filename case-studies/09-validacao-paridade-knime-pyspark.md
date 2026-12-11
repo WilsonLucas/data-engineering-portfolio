@@ -2,8 +2,8 @@
 
 **Setor:** Bens de consumo — multinacional, operação LATAM (5 países)
 **Empregador:** Consultoria de dados
-**Papel:** Engenheiro de validação independente — ferramental de comparação, diagnósticos e escalonamento de alinhamentos de negócio
-**Período:** Agosto a setembro de 2026 (em andamento)
+**Papel:** Engenheiro de validação independente; a partir de outubro, também correção dos notebooks e montagem do pipeline de entrega
+**Período:** Agosto a dezembro de 2026 (em andamento)
 
 ---
 
@@ -68,8 +68,21 @@ O resultado é um relatório com a seção de diagnóstico que aponta para onde 
 | Módulos aprovados sem divergência | Materiais compartilhados em dois períodos: 0 de 38 colunas com gap, 0 linhas divergentes, 0 órfãos |
 | Divergências reais encontradas | 122 execuções reprovadas, entre elas 57 mil linhas divergentes em 34 de 39 colunas em uma etapa de alocação e 14 mil linhas em uma única coluna em outra |
 | Volumes validados | Hierarquia de produto de 225 mil a 229 mil linhas; materiais de 809 mil a 829 mil linhas |
+| Execução do cliente validada (agosto) | 51 saídas: 43 idênticas ao KNIME, 8 diferenças explicadas por insumo |
 
 Os números de reprovação não indicam falha da validação. Indicam que a frente está cumprindo o papel: cada reprovação traz a coluna, a contagem e a causa provável, e o time de migração corrige por iteração.
+
+---
+
+## Evolução (outubro a dezembro de 2026)
+
+Com a saída de um engenheiro do time, a frente passou de validar para também corrigir: cada correção de notebook entra com changelog versionado, roda de novo e só é dada como pronta quando a revalidação volta igual ao KNIME ou com a divergência provada como insumo.
+
+**Pipeline de entrega em três etapas.** Os 18 passos foram agrupados em três pipelines que rodam no ambiente do cliente, com um notebook de verificação que confere cada arquivo ajustado manualmente contra a cópia guardada da saída automática. A terceira versão dessa verificação corrigiu um caso sutil: quando uma etapa anterior rodava de novo, a versão antiga podia comparar o arquivo ajustado contra ele mesmo e aprovar sem conferir nada.
+
+**Validação da execução do cliente.** Na rodada de agosto executada no ambiente do cliente, 51 saídas foram comparadas ao KNIME: 43 idênticas e 8 diferentes, todas já conhecidas e explicadas por insumo (mestre de sites antigo, recálculo de material em toda a região, lançamentos manuais).
+
+**Regra de negócio nova sem quebrar paridade.** Quando a cliente definiu que lançamento contábil com valor zero não gera linha em nenhum país, a mudança entrou como versão nova do notebook, com rodada de teste em área isolada e medição do efeito antes de publicar.
 
 ---
 

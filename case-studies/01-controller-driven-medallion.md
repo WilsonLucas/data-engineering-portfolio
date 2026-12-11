@@ -3,7 +3,7 @@
 **Setor:** Segurador (financial services)
 **Empregador:** Dataside (consultoria)
 **Papel:** Engenheiro de Dados Sênior — responsabilidade técnica integral
-**Período:** Março de 2026 até hoje (em produção)
+**Período:** Março a setembro de 2026 (plataforma em produção)
 
 ---
 
@@ -98,14 +98,14 @@ A inovação arquitetural central do projeto é a separação completa entre *l�
 Execução da pipeline (simplificada):
 
 ADF Pipeline
-├── Fase 1: Ler source_to_lake → distribuir extração SQL Server por batch_flag
+├── Fase 1: Ler source_to_lake -> distribuir extração SQL Server por batch_flag
 │   ├── Lote 1: tabelas A, B, C ... (paralelo)
 │   └── Lote 2: tabelas D, E, F ... (paralelo, após lote 1)
 │
-├── Fase 2: Ler landing_to_bronze → converter arquivos → Delta Bronze
+├── Fase 2: Ler landing_to_bronze -> converter arquivos -> Delta Bronze
 │   └── Todos em paralelo (sem dependências entre si)
 │
-└── Fase 3: Ler silver_notebooks → executar notebooks por seq
+└── Fase 3: Ler silver_notebooks -> executar notebooks por seq
     ├── seq=1: notebooks X, Y (paralelo)
     ├── seq=2: notebooks W, Z (paralelo, após seq=1)
     └── seq=3: notebook final (após seq=2)
@@ -115,7 +115,7 @@ ADF Pipeline
 
 ## Decisões Técnicas-Chave
 
-### 1. Overwrite → MERGE atômico ACID
+### 1. De overwrite para MERGE atômico ACID
 
 **Problema:** A carga inicial usava `overwrite` para gravar as tabelas Silver. Isso criava uma janela de inconsistência de 5 a 15 minutos durante cada carga — qualquer query de BI executada nesse intervalo retornava dados parciais ou inconsistentes.
 
@@ -169,7 +169,7 @@ df = df.withColumn("insert_date", to_utc_timestamp(current_timestamp(), "GMT-3")
 
 ### 4. Automação via Databricks CLI v0.297+
 
-**Problema:** Deploy manual de notebooks entre ambientes (dev → prod) era lento, sujeito a erros e não rastreável.
+**Problema:** Deploy manual de notebooks entre ambientes (dev para prod) era lento, sujeito a erros e não rastreável.
 
 **Decisão:** Automatizar deploy e validação via Databricks CLI com scripts Git Bash.
 
@@ -204,7 +204,7 @@ databricks jobs get-run-output --run-id <run_id>
 # Estrutura obrigatória de notebook Silver:
 #
 # [Bloco 1] Header Markdown: nome da tabela, responsável, data, versão
-# [Bloco 2] %run ../ingest_functions_uc  ← funções compartilhadas via %run
+# [Bloco 2] %run ../ingest_functions_uc  <- funções compartilhadas via %run
 # [Bloco 3] Variáveis de configuração (catalog, schema, tabela, partition_date)
 # [Bloco 4] Leitura da Bronze + transformações PySpark
 # [Bloco 5] Chamada a carga_automatica() com parâmetros da tabela
@@ -221,8 +221,8 @@ databricks jobs get-run-output --run-id <run_id>
 | Tabelas Bronze catalogadas (Unity Catalog) | 433 |
 | Tabelas Silver entregues | 35 |
 | Tabelas Silver homologadas linha-a-linha vs. T-SQL legado | 17 |
-| Tempo de ciclo Silver (antes / depois do paralelismo) | ~45 min → ~18 min |
-| Janela de inconsistência para BI (antes / depois do MERGE) | 5-15 min → 0 |
+| Tempo de ciclo Silver (antes / depois do paralelismo) | de ~45 min para ~18 min |
+| Janela de inconsistência para BI (antes / depois do MERGE) | de 5-15 min para 0 |
 | Notebooks Silver padronizados com template | 100% |
 
 ---
@@ -307,4 +307,4 @@ Oito tipos de documento entregues ao cliente, gerados por código a partir do es
 
 **Homologação linha-a-linha é lenta na primeira vez e barata para sempre.** As 17 tabelas Silver foram homologadas em ~6 semanas. Parece muito — mas em produção, zero retrabalho corretivo. Cada divergência documentada no processo de homologação revelou uma assunção de negócio não documentada na procedure T-SQL, que teria sido silenciosamente propagada para a camada Silver se não houvesse o processo de validação.
 
-**A versão da CLI importa.** A quebra de API entre versões do Databricks CLI (v0.2xx → v0.297+) causou falhas silenciosas em scripts que funcionavam na versão anterior. Fixar a versão no script de setup e documentar a versão mínima é obrigatório em projetos com automação via CLI.
+**A versão da CLI importa.** A quebra de API entre versões do Databricks CLI (da v0.2xx para a v0.297+) causou falhas silenciosas em scripts que funcionavam na versão anterior. Fixar a versão no script de setup e documentar a versão mínima é obrigatório em projetos com automação via CLI.

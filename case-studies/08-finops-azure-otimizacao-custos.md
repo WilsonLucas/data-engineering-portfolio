@@ -3,7 +3,7 @@
 **Setor:** Energia — concessionária de geração hidrelétrica
 **Empregador:** Consultoria de dados
 **Papel:** Engenheiro responsável único — coleta, análise, documentação e execução das mudanças
-**Período:** Julho a agosto de 2026 (Fase 1 executada, Fase 2 em deliberação)
+**Período:** Julho a agosto de 2026 (Fase 1 executada; Fase 2 proposta ao cliente, ainda não contratada)
 
 ---
 
@@ -59,7 +59,7 @@ Mapeamento de dependências (10 apps, 5 registries)
 Fase 1: exclusões com risco zero, aprovação escrita, ARM export, verificação
         │
         ▼
-Fase 2: consolidações e rightsizing, em deliberação com o cliente
+Fase 2: consolidações e rightsizing, proposta ao cliente e ainda não contratada
 ```
 
 Cada script valida a assinatura antes de qualquer lote, porque o contexto padrão da máquina pode reverter para outro tenant.

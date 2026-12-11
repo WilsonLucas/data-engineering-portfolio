@@ -18,7 +18,7 @@ PAGES = [
         "Case Study 01 · Financial Services",
         ("../index.html#cases", "Voltar ao portfolio"),
         None,
-        ("02-folha-pagamento-40M-linhas.html", "Case 02 · Folha de Pagamento →"),
+        ("02-folha-pagamento-40M-linhas.html", "Case 02 · Folha de Pagamento"),
     ),
     (
         "case-studies/02-folha-pagamento-40M-linhas.md",
@@ -26,8 +26,8 @@ PAGES = [
         "Case 02 · Folha de Pagamento · 40M+ Linhas",
         "Case Study 02 · Healthcare",
         ("../index.html#cases", "Voltar ao portfolio"),
-        ("01-controller-driven-medallion.html", "← Case 01 · Controller-driven"),
-        ("03-homologacao-byte-a-byte.html", "Case 03 · Homologação Byte-a-Byte →"),
+        ("01-controller-driven-medallion.html", "Case 01 · Controller-driven"),
+        ("03-homologacao-byte-a-byte.html", "Case 03 · Homologação Byte-a-Byte"),
     ),
     (
         "case-studies/03-homologacao-byte-a-byte.md",
@@ -35,8 +35,8 @@ PAGES = [
         "Case 03 · Homologação Byte-a-Byte",
         "Case Study 03 · Setor Público",
         ("../index.html#cases", "Voltar ao portfolio"),
-        ("02-folha-pagamento-40M-linhas.html", "← Case 02 · Folha de Pagamento"),
-        ("04-migracao-camada-semantica.html", "Case 04 · Migração Camada Semântica →"),
+        ("02-folha-pagamento-40M-linhas.html", "Case 02 · Folha de Pagamento"),
+        ("04-migracao-camada-semantica.html", "Case 04 · Migração Camada Semântica"),
     ),
     (
         "case-studies/04-migracao-camada-semantica.md",
@@ -44,8 +44,8 @@ PAGES = [
         "Case 04 · Migração de Camada Semântica",
         "Case Study 04 · Corporativo",
         ("../index.html#cases", "Voltar ao portfolio"),
-        ("03-homologacao-byte-a-byte.html", "← Case 03 · Homologação Byte-a-Byte"),
-        ("05-medallion-databricks-free-edition.html", "Case 05 · Medallion Free Edition →"),
+        ("03-homologacao-byte-a-byte.html", "Case 03 · Homologação Byte-a-Byte"),
+        ("05-medallion-databricks-free-edition.html", "Case 05 · Medallion Free Edition"),
     ),
     (
         "case-studies/05-medallion-databricks-free-edition.md",
@@ -53,8 +53,8 @@ PAGES = [
         "Case 05 · Medallion + Unity Catalog em Databricks Free Edition",
         "Case Study 05 · Processo Seletivo (Repo Público)",
         ("../index.html#cases", "Voltar ao portfolio"),
-        ("04-migracao-camada-semantica.html", "← Case 04 · Migração Camada Semântica"),
-        ("06-migracao-synapse-gcp-lakehouse.html", "Case 06 · Migração Synapse → GCP →"),
+        ("04-migracao-camada-semantica.html", "Case 04 · Migração Camada Semântica"),
+        ("06-migracao-synapse-gcp-lakehouse.html", "Case 06 · Migração Synapse para GCP"),
     ),
     (
         "case-studies/06-migracao-synapse-gcp-lakehouse.md",
@@ -62,8 +62,8 @@ PAGES = [
         "Case 06 · Migração de Lakehouse Azure Synapse para Google Cloud",
         "Case Study 06 · Setor Público · Google Cloud",
         ("../index.html#cases", "Voltar ao portfolio"),
-        ("05-medallion-databricks-free-edition.html", "← Case 05 · Medallion Free Edition"),
-        ("07-virtualizacao-sap-datasphere-databricks.html", "Case 07 · SAP Datasphere → Databricks →"),
+        ("05-medallion-databricks-free-edition.html", "Case 05 · Medallion Free Edition"),
+        ("07-virtualizacao-sap-datasphere-databricks.html", "Case 07 · SAP Datasphere para Databricks"),
     ),
     (
         "case-studies/07-virtualizacao-sap-datasphere-databricks.md",
@@ -71,8 +71,8 @@ PAGES = [
         "Case 07 · Virtualização de SAP Datasphere em Azure Databricks",
         "Case Study 07 · Energia · Lakehouse Federation",
         ("../index.html#cases", "Voltar ao portfolio"),
-        ("06-migracao-synapse-gcp-lakehouse.html", "← Case 06 · Migração Synapse → GCP"),
-        ("08-finops-azure-otimizacao-custos.html", "Case 08 · FinOps Azure →"),
+        ("06-migracao-synapse-gcp-lakehouse.html", "Case 06 · Migração Synapse para GCP"),
+        ("08-finops-azure-otimizacao-custos.html", "Case 08 · FinOps Azure"),
     ),
     (
         "case-studies/08-finops-azure-otimizacao-custos.md",
@@ -80,16 +80,34 @@ PAGES = [
         "Case 08 · FinOps em Azure · Otimização de Custos",
         "Case Study 08 · Energia · FinOps",
         ("../index.html#cases", "Voltar ao portfolio"),
-        ("07-virtualizacao-sap-datasphere-databricks.html", "← Case 07 · SAP Datasphere → Databricks"),
-        ("09-validacao-paridade-knime-pyspark.html", "Case 09 · Validação KNIME → PySpark →"),
+        ("07-virtualizacao-sap-datasphere-databricks.html", "Case 07 · SAP Datasphere para Databricks"),
+        ("09-validacao-paridade-knime-pyspark.html", "Case 09 · Validação KNIME para PySpark"),
     ),
     (
         "case-studies/09-validacao-paridade-knime-pyspark.md",
         "case-studies/09-validacao-paridade-knime-pyspark.html",
-        "Case 09 · Validação de Paridade KNIME → Databricks",
+        "Case 09 · Validação de Paridade KNIME para Databricks",
         "Case Study 09 · Bens de Consumo · Validação",
         ("../index.html#cases", "Voltar ao portfolio"),
-        ("08-finops-azure-otimizacao-custos.html", "← Case 08 · FinOps Azure"),
+        ("08-finops-azure-otimizacao-custos.html", "Case 08 · FinOps Azure"),
+        ("10-apis-dados-sap-azure-api-management.html", "Case 10 · APIs de Dados SAP"),
+    ),
+    (
+        "case-studies/10-apis-dados-sap-azure-api-management.md",
+        "case-studies/10-apis-dados-sap-azure-api-management.html",
+        "Case 10 · APIs de Dados de Manutenção SAP em Azure API Management",
+        "Case Study 10 · Energia · APIs de Dados",
+        ("../index.html#cases", "Voltar ao portfolio"),
+        ("09-validacao-paridade-knime-pyspark.html", "Case 09 · Validação KNIME para PySpark"),
+        ("11-ingestao-api-reconciliacao-por-registro.html", "Case 11 · Ingestão de API com Reconciliação"),
+    ),
+    (
+        "case-studies/11-ingestao-api-reconciliacao-por-registro.md",
+        "case-studies/11-ingestao-api-reconciliacao-por-registro.html",
+        "Case 11 · Ingestão de API Externa com Reconciliação Registro a Registro",
+        "Case Study 11 · Setor Público · Ingestão de API",
+        ("../index.html#cases", "Voltar ao portfolio"),
+        ("10-apis-dados-sap-azure-api-management.html", "Case 10 · APIs de Dados SAP"),
         None,
     ),
     # Technical Notes
@@ -100,7 +118,7 @@ PAGES = [
         "Padrão Técnico 01",
         ("../index.html#padroes", "Voltar ao portfolio"),
         None,
-        ("dynamic-partition-overwrite.html", "Dynamic Partition Overwrite →"),
+        ("dynamic-partition-overwrite.html", "Dynamic Partition Overwrite"),
     ),
     (
         "technical-notes/dynamic-partition-overwrite.md",
@@ -108,8 +126,8 @@ PAGES = [
         "Padrão · Dynamic Partition Overwrite",
         "Padrão Técnico 02",
         ("../index.html#padroes", "Voltar ao portfolio"),
-        ("controller-driven-architecture.html", "← Controller-driven"),
-        ("homologacao-metodologia.html", "Homologação Zero-Amostragem →"),
+        ("controller-driven-architecture.html", "Controller-driven"),
+        ("homologacao-metodologia.html", "Homologação Zero-Amostragem"),
     ),
     (
         "technical-notes/homologacao-metodologia.md",
@@ -117,7 +135,7 @@ PAGES = [
         "Padrão · Homologação Zero-Amostragem",
         "Padrão Técnico 03",
         ("../index.html#padroes", "Voltar ao portfolio"),
-        ("dynamic-partition-overwrite.html", "← Dynamic Partition Overwrite"),
+        ("dynamic-partition-overwrite.html", "Dynamic Partition Overwrite"),
         None,
     ),
     # Bio
@@ -190,8 +208,8 @@ TEMPLATE = """<!DOCTYPE html>
 def build_nav(prev_link, next_link):
     if not prev_link and not next_link:
         return ""
-    prev_html = f'<a href="{prev_link[0]}">{prev_link[1]}</a>' if prev_link else '<span></span>'
-    next_html = f'<a href="{next_link[0]}">{next_link[1]}</a>' if next_link else '<span></span>'
+    prev_html = f'<a href="{prev_link[0]}">Anterior: {prev_link[1]}</a>' if prev_link else '<span></span>'
+    next_html = f'<a href="{next_link[0]}">Próximo: {next_link[1]}</a>' if next_link else '<span></span>'
     return f'<nav class="article-nav">{prev_html}{next_html}</nav>'
 
 def fix_md_links(body_html):

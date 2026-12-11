@@ -123,11 +123,11 @@ CAST(REPLACE(REPLACE(TRIM(vl_verba_raw), '.', ''), ',', '.') AS DECIMAL(18,2))
 Arquivo fonte — exemplo simplificado:
 id_func | competencia | tipo_vinculo | vl_salario
 001     | 2025-01     | EFETIVO      | 5000,00
-001     | 2025-01     | EFETIVO      | 5000,00   ← idêntico ao anterior
-001     | 2025-01     | EFETIVO      | 5000,00   ← idêntico (21 vezes)
+001     | 2025-01     | EFETIVO      | 5000,00   <- idêntico ao anterior
+001     | 2025-01     | EFETIVO      | 5000,00   <- idêntico (21 vezes)
 
 MERGE com ON (id_func, competencia, tipo_vinculo, vl_salario)
-→ falha: "Cannot perform a MERGE operation when multiple source rows
+-> falha: "Cannot perform a MERGE operation when multiple source rows
   match the same target row"
 ```
 
@@ -182,7 +182,7 @@ spark.sql("DESCRIBE DETAIL refined.fato_folha_beneficios").show()
 
 # Tentar SELECT simples para confirmar o erro
 spark.sql("SELECT COUNT(*) FROM refined.fato_folha_beneficios").show()
-# → FileNotFoundException: arquivo X não encontrado em <path>
+# -> FileNotFoundException: arquivo X não encontrado em <path>
 ```
 
 **Solução:**

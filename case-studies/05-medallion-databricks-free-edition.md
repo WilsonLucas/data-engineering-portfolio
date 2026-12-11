@@ -102,13 +102,13 @@ Sem DLT (Delta Live Tables), sem Workflows agendados, sem RBAC granular além do
 
 ### ADR-005 — DQ flags + Quarantine pattern (equivalente arquitetural a DLT)
 
-Classificação por **TIPO** de issue (não por contagem): PK/FK/null obrigatório → `rejected`; formato/enum não canônico → `warning`; sem issues → `clean`. Quarantine pattern: split sobre o `bronze_df` ANTES dos casts; `silver.quarantine_<entity>` preserva colunas originais string-typed do bronze + 4 metadados (`_quarantine_timestamp`, `_quarantine_reason`, `_source_file`, `_ingestion_timestamp`). Auditoria forense de cada registro rejeitado mantém valor original.
+Classificação por **TIPO** de issue (não por contagem): PK/FK/null obrigatório vira `rejected`; formato/enum não canônico vira `warning`; sem issues vira `clean`. Quarantine pattern: split sobre o `bronze_df` ANTES dos casts; `silver.quarantine_<entity>` preserva colunas originais string-typed do bronze + 4 metadados (`_quarantine_timestamp`, `_quarantine_reason`, `_source_file`, `_ingestion_timestamp`). Auditoria forense de cada registro rejeitado mantém valor original.
 
 ---
 
 ## Bug Raiz Descoberto Durante Auditoria Forense
 
-Durante o sprint de uplift via SDD (`/brainstorm` → `/define-m` → `/design-m` → `/build` → `/ship`), 2 specialists em paralelo identificaram bugs aparentemente independentes em direções opostas:
+Durante o sprint de uplift via SDD (`/brainstorm`, `/define-m`, `/design-m`, `/build` e `/ship`, nessa ordem), 2 specialists em paralelo identificaram bugs aparentemente independentes em direções opostas:
 
 - **silver_pedidos** marcava `rejected = 0` artificialmente (pattern `otherwise(F.lit("warning"))` impedia o terceiro estado de ser atingido)
 - **silver_ocorrencias** marcava 270/270 tickets como `rejected` (pattern `F.lit(F.concat(...))` força não-null serializado, enchendo o array de razões)

@@ -45,7 +45,7 @@
 - CASE 01 FINANCIAL SERVICES (cyan): "Controller-driven Medallion" — 433 tabelas · 17 Silver · MERGE ACID
 - CASE 02 PEOPLE ANALYTICS / RH (green): "Folha de Pagamento 40M+ Linhas" — 8 fatos · 40M+ · 16 BLs · 2013–2026
 - CASE 03 SETOR PÚBLICO (gold): "Homologação Byte-a-Byte" — 4,1M PKs · 76 colunas · CLI SynapseCheck
-- CASE 04 CORPORATIVO (purple): "Migração Camada Semântica" — Oracle → TDV → SAP Datasphere
+- CASE 04 CORPORATIVO (purple): "Migração Camada Semântica" — Oracle para TDV para SAP Datasphere
 
 ### Slide 6 — Divider "Case Studies"
 - Ghost-number 01
@@ -57,13 +57,13 @@
 
 ### Slide 7 — Case 1: Controller-driven Medallion (SVG architecture)
 - Setor: SEGURADORA NACIONAL · FINANCIAL SERVICES
-- Diagrama SVG: SQL Server → Landing → Bronze → Silver + controller layer abaixo (4 tabelas)
-- Métricas: 433 Bronze · 17 Silver · ciclo 45→18 min · inconsistência 0
+- Diagrama SVG: SQL Server para Landing para Bronze para Silver + controller layer abaixo (4 tabelas)
+- Métricas: 433 Bronze · 17 Silver · ciclo 45para18 min · inconsistência 0
 - ViewBox: 1100×460
 
 ### Slide 8 — Case 2: Folha de Pagamento 40M+ (pipeline + stats)
 - Setor: OPERADORA DE SAÚDE · PEOPLE ANALYTICS / RH
-- Pipeline 5 estágios: Fonte RH → Transient/Raw → Trusted → Refined → Synapse
+- Pipeline 5 estágios: Fonte RH para Transient/Raw para Trusted para Refined para Synapse
 - 3 stats: 40M+ linhas / 8 fatos / 16 BLs
 - ViewBox pipeline: 1000×220
 
@@ -75,7 +75,7 @@
 
 ### Slide 10 — Case 4: Migração Camada Semântica (SVG horizontal)
 - Setor: CORPORATIVO · GRANDE PORTE
-- 3 estágios: Oracle → TDV → SAP Datasphere
+- 3 estágios: Oracle para TDV para SAP Datasphere
 - ViewBox: 1050×380
 
 ### Slide 11 — Resultados dos Cases (timeline-grid)
